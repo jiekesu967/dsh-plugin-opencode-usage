@@ -1,6 +1,6 @@
 # dsh-plugin-opencode-usage
 
-> OpenCode Go 订阅用量悬浮面板：在 DeepSeek Harness Web GUI **会话窗口左下角**显示订阅额度使用情况。
+> OpenCode Go 订阅用量悬浮面板：在 DeepSeek Harness Web GUI **会话窗口四角**（默认左下角，可切换或拖动）显示订阅额度使用情况。
 
 ![DSH Plugin](https://img.shields.io/badge/dsh-plugin-1a73e8?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-web-0a7d33?style=flat-square)
@@ -9,7 +9,8 @@
 
 ## 功能
 
-- 在会话窗口左下角注册独立悬浮入口，不占用侧边栏入口，也不放入输入框，避免与其他插件冲突
+- 在会话窗口注册独立悬浮入口，默认位于左下角，可切换四角或拖动，不占用侧边栏入口，也不放入输入框，避免与其他插件冲突
+- 面板标题栏提供「位置」按钮循环四角；位置保存在 localStorage；底部左右角与输入框卡片左右边缘对齐，顶部位置向下展开，且避开顶部功能栏与输入框
 - 点击弹出悬浮面板，展示 OpenCode Go 订阅的三个窗口：滚动用量、每周用量、每月用量
 - 每张卡片显示：**已用百分比 / 剩余百分比 / 重置时间**
 - 不展示具体美元金额，避免不同模型额度金额不同造成误导
