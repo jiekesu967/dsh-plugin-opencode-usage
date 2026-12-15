@@ -194,11 +194,11 @@ OPENCODE_GO_API_KEY: sk-...
 ```jsonc
 "engines": {
   "node": "^22.19.0 || >=24.0.0",
-  "dsh": ">=0.1.5-rc.1 <0.2.0-0 || >=0.2.0-rc.2 <0.2.1-0 || >=0.2.1-rc.1 <0.2.2-0"
+  "dsh": ">=0.1.5-rc.1 <0.2.0-0 || >=0.2.0-rc.2 <0.2.1-0 || >=0.2.1-rc.1 <0.2.2-0 || >=0.3.0-rc.1 <0.4.0-0"
 },
 "peerDependencies": {
   "@deepseek-ai/cordis": "^4.0.2",
-  "@deepseek-ai/dsh-client-locale":       ">=0.1.5-rc.1 <0.2.0-0 || >=0.2.0-rc.2 <0.2.1-0 || >=0.2.1-rc.1 <0.2.2-0",
+  "@deepseek-ai/dsh-client-locale":       ">=0.1.5-rc.1 <0.2.0-0 || >=0.2.0-rc.2 <0.2.1-0 || >=0.2.1-rc.1 <0.2.2-0 || >=0.3.0-rc.1 <0.4.0-0",
   "@deepseek-ai/dsh-client-ui-renderer":  "同上",
   "@deepseek-ai/dsh-credentials":         "同上",
   "@deepseek-ai/dsh-host-webserver":      "同上"
@@ -214,21 +214,23 @@ OPENCODE_GO_API_KEY: sk-...
       "0.1.5-rc.1": "compatible",
       "0.1.5-rc.2": "compatible",
       "0.2.0-rc.2": "compatible",
-      "0.2.1-rc.5": "compatible"   // 0.1.3 起在 Linux + Node 22/24 上实测
+      "0.2.1-rc.5": "compatible",   // 0.1.3 起在 Linux + Node 22/24 上实测
+      "0.3.0-rc.2": "compatible"    // 桌面端 DSH NEXT 2.0.28 实测
     },
-    "dsh": ">=0.1.5-rc.1 <0.2.0-0 || >=0.2.0-rc.2 <0.2.1-0 || >=0.2.1-rc.1 <0.2.2-0"
+    "dsh": ">=0.1.5-rc.1 <0.2.0-0 || >=0.2.0-rc.2 <0.2.1-0 || >=0.2.1-rc.1 <0.2.2-0 || >=0.3.0-rc.1 <0.4.0-0"
   }
 }
 ```
 
 | DSH 版本 | 状态 | 说明 |
 | --- | --- | --- |
+| `0.3.0-rc.2` | compatible | 桌面端 DSH NEXT 2.0.28，Windows 实测（真实内核 + 浏览器面板） |
 | `0.2.1-rc.5` | compatible | 当前安装版本，0.1.3 起逐条实测（含真实 dsh 启动 + 浏览器面板） |
 | `0.2.0-rc.2` | compatible | 桌面端验证版本（0.1.2） |
 | `0.1.5-rc.1` / `0.1.5-rc.2` | compatible | 原始验证版本 |
 | `0.2.2-alpha.x` | 未声明 | 尚未实测；等 smoke test 通过后再加 |
 
-> 为什么范围要写成三段：node-semver 只在范围内某个比较符与该版本的
+> 为什么范围要按发布线分段：node-semver 只在范围内某个比较符与该版本的
 > `major.minor.patch` 元组一致、且自身带预发布标签时，才放行预发布版本。
 > `>=0.1.5-rc.1 <0.3.0-0` 这类「看起来覆盖一切」的写法在 `0.2.0` / `0.2.1`
 > 元组上没有这样的比较符，会把 `0.2.0-rc.2`、`0.2.1-rc.5` **静默排除**；
@@ -279,14 +281,20 @@ npm run verify:verbose
 - 仅适用于带 Web 服务的 profile（桌面端 `desktop`、命令行 `web`）；`headless` 下
   不注册路由，面板也不出现
 - `GET /plugins/opencode-usage/stats` 不在 Harness 的 `/api` 前缀下：
-  - 0.2.1 及以后：插件用 `ctx.connection.requestRejection` 补上 Host/Origin 栅栏与
+  - 0.2.1–0.2.x：插件用 `ctx.connection.requestRejection` 补上 Host/Origin 栅栏与
     登录校验，未登录 / 非受信 Host 一律 401/403
+  - 0.3.0 及以后：`requestRejection` 已移除，路由改用 webserver 默认的 `required`
+    认证（由 connection 提供来源与凭据校验），未认证请求同样被拒绝
   - 0.1.5 / 0.2.0-rc.2：没有这个 seam，路由只继承 webserver 的绑定地址（默认回环）
   - 无论哪一版，API key 都不会离开 host 进程（只作为上游请求头），泄露的只会是
     用量百分比
 - 上游若只返回部分窗口，面板只显示已返回的窗口（其余卡片不渲染），但顶部徽标仍可用
 
 ## 变更记录
+
+### 0.1.4（未发布）
+
+- 支持 DSH `0.3.0-rc.2`（桌面端 DSH NEXT 2.0.28，Windows 实测），兼容范围与逐版本兼容表补上 0.3.0 线
 
 ### 0.1.3
 
